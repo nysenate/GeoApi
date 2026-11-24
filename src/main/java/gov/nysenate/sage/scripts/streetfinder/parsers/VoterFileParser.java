@@ -9,8 +9,7 @@ import gov.nysenate.sage.scripts.streetfinder.model.StreetfileType;
 import gov.nysenate.sage.scripts.streetfinder.scripts.utils.StreetfileDataExtractor;
 import org.apache.commons.lang3.StringUtils;
 import org.apache.tomcat.util.collections.CaseInsensitiveKeyMap;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import javax.annotation.Nonnull;
 import java.io.File;
@@ -24,8 +23,8 @@ import java.util.stream.Collectors;
 import static gov.nysenate.sage.model.district.DistrictType.*;
 import static gov.nysenate.sage.scripts.streetfinder.scripts.utils.StreetfileLineType.*;
 
+@Slf4j
 public class VoterFileParser extends BaseParser {
-    private static final Logger logger = LoggerFactory.getLogger(VoterFileParser.class);
     // The voter file numbers counties in plain lexicographic order.
     public static final Comparator<County> countyOrder = Comparator.comparing(County::name);
 

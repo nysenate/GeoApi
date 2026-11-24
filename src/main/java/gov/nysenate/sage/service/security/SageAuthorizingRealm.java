@@ -3,8 +3,7 @@ package gov.nysenate.sage.service.security;
 import org.apache.shiro.authz.Permission;
 import org.apache.shiro.authz.permission.RolePermissionResolver;
 import org.apache.shiro.realm.AuthorizingRealm;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.Collection;
 import java.util.Collections;
@@ -12,10 +11,9 @@ import java.util.Collections;
 /**
  * Base realm layer which sets up some convenience methods for resolving permissions.
  */
+@Slf4j
 public abstract class SageAuthorizingRealm extends AuthorizingRealm
 {
-    private static final Logger logger = LoggerFactory.getLogger(SageAuthorizingRealm.class);
-
     protected static class SageRolePermissionResolver implements RolePermissionResolver
     {
         @Override

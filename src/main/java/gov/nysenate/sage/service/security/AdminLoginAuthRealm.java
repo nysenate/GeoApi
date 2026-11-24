@@ -9,8 +9,7 @@ import org.apache.shiro.authc.pam.UnsupportedTokenException;
 import org.apache.shiro.authz.AuthorizationInfo;
 import org.apache.shiro.authz.SimpleAuthorizationInfo;
 import org.apache.shiro.subject.PrincipalCollection;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -20,8 +19,8 @@ import java.util.Optional;
 import java.util.UUID;
 
 @Component
+@Slf4j
 public class AdminLoginAuthRealm extends SageAuthorizingRealm {
-    private static final Logger logger = LoggerFactory.getLogger(AdminLoginAuthRealm.class);
     private static final BCryptCredentialsMatcher credentialsMatcher = new BCryptCredentialsMatcher();
     private final AdminUserAuth adminUserAuth;
     @Value("${default.admin.username}")

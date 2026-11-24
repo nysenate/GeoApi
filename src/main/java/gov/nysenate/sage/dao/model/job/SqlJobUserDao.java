@@ -2,8 +2,7 @@ package gov.nysenate.sage.dao.model.job;
 
 import gov.nysenate.sage.dao.base.BaseDao;
 import gov.nysenate.sage.model.job.JobUser;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Repository;
@@ -16,9 +15,8 @@ import java.util.List;
  * JobUserDao provides database persistence for the JobUser model.
  */
 @Repository
+@Slf4j
 public class SqlJobUserDao extends BaseDao {
-    private static final Logger logger = LoggerFactory.getLogger(SqlJobUserDao.class);
-
     public List<JobUser> getJobUsers() {
         try {
             return namedJdbcTemplate.query(

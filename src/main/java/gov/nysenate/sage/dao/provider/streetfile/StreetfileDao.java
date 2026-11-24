@@ -12,8 +12,7 @@ import gov.nysenate.sage.scripts.streetfinder.model.AddressWithoutNum;
 import gov.nysenate.sage.scripts.streetfinder.model.StreetParity;
 import org.postgresql.copy.CopyManager;
 import org.postgresql.core.BaseConnection;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -34,8 +33,8 @@ import static gov.nysenate.sage.scripts.streetfinder.model.StreetParity.EVENS;
 import static gov.nysenate.sage.scripts.streetfinder.model.StreetParity.ODDS;
 
 @Repository
+@Slf4j
 public class StreetfileDao extends BaseDao {
-    private static final Logger logger = LoggerFactory.getLogger(StreetfileDao.class);
     public static final ImmutableMap<DistrictType, String> distColMap;
     private static final String copySqlTemplate = "COPY public.streetfile(%s) FROM STDIN CSV NULL '%s'";
     private final String columnOrder;

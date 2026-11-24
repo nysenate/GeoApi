@@ -6,8 +6,7 @@ import gov.nysenate.sage.model.address.DistrictedStreetRange;
 import gov.nysenate.sage.model.address.Zip5;
 import gov.nysenate.sage.model.result.StreetResult;
 import gov.nysenate.sage.util.controller.ConstantUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -18,8 +17,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping(value = ConstantUtil.REST_PATH + "street")
+@Slf4j
 public class StreetController extends BaseApiController {
-    private static final Logger logger = LoggerFactory.getLogger(StreetController.class);
     private final StreetfileDao streetfile;
 
     @Autowired

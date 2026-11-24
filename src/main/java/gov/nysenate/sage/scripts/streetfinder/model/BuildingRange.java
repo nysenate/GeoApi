@@ -2,16 +2,15 @@ package gov.nysenate.sage.scripts.streetfinder.model;
 
 import gov.nysenate.sage.scripts.streetfinder.scripts.utils.Intern;
 import gov.nysenate.sage.util.Pair;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.*;
 
 /**
  * Stores a range of building numbers and their parity.
  */
+@Slf4j
 public record BuildingRange(int low, int high, StreetParity parity) {
-    private static final Logger logger = LoggerFactory.getLogger(BuildingRange.class);
     private static final Intern<BuildingRange> interned = new Intern<>();
 
     public BuildingRange {

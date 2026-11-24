@@ -7,8 +7,7 @@ import gov.nysenate.sage.factory.SageThreadFactory;
 import gov.nysenate.sage.model.notification.Notification;
 import gov.nysenate.sage.util.ExecutorUtil;
 import org.apache.commons.lang3.exception.ExceptionUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.aop.interceptor.AsyncUncaughtExceptionHandler;
 import org.springframework.aop.interceptor.SimpleAsyncUncaughtExceptionHandler;
 import org.springframework.context.annotation.Bean;
@@ -22,9 +21,8 @@ import org.springframework.scheduling.config.ScheduledTaskRegistrar;
 import java.time.LocalDateTime;
 
 @Configuration
+@Slf4j
 public class ApplicationConfig implements SchedulingConfigurer, AsyncConfigurer {
-    private static final Logger logger = LoggerFactory.getLogger(ApplicationConfig.class);
-
     /** --- Guava Event Bus Configuration --- */
 
     @Bean

@@ -8,8 +8,7 @@ import gov.nysenate.sage.model.result.ResultStatus;
 import gov.nysenate.sage.provider.address.AddressDao;
 import gov.nysenate.sage.provider.address.AddressSource;
 import gov.nysenate.sage.util.TimeUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -22,8 +21,8 @@ import java.util.List;
 import java.util.Map;
 
 @Service
+@Slf4j
 public class AddressService {
-    private static final Logger logger = LoggerFactory.getLogger(AddressService.class);
     private final Map<AddressSource, AddressDao> providerMap = new HashMap<>();
 
     @Autowired

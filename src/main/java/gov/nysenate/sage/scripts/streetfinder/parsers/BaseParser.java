@@ -8,8 +8,7 @@ import gov.nysenate.sage.scripts.streetfinder.scripts.utils.StreetfileDataExtrac
 import gov.nysenate.sage.scripts.streetfinder.scripts.utils.StreetfileLineData;
 import gov.nysenate.sage.scripts.streetfinder.scripts.utils.StreetfileLineType;
 import gov.nysenate.sage.util.FileUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import javax.annotation.Nonnull;
 import java.io.BufferedReader;
@@ -24,8 +23,8 @@ import static gov.nysenate.sage.scripts.streetfinder.scripts.utils.StreetfileLin
 /**
  * Base class for all parsers, with some common code for parsing data.
  */
+@Slf4j
 public abstract class BaseParser {
-    private static final Logger logger = LoggerFactory.getLogger(BaseParser.class);
     private static final int SECONDS_PER_PRINT = 15;
     protected final File file;
     protected final Multimap<StreetfileLineType, String> improperLineMap = ArrayListMultimap.create();

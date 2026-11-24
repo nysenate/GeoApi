@@ -17,8 +17,7 @@ import gov.nysenate.sage.provider.address.AddressDao;
 import gov.nysenate.sage.provider.address.AddressSource;
 import gov.nysenate.sage.util.UrlRequest;
 import org.apache.commons.text.WordUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 
@@ -37,8 +36,8 @@ import static gov.nysenate.sage.util.AddressUtil.initCapStreetLine;
  * Data abstraction layer for querying the USPS AMS web service to perform address and city/state lookups.
  */
 @Repository
+@Slf4j
 public class HttpUSPSAMSDao implements AddressDao {
-    private static final Logger logger = LoggerFactory.getLogger(HttpUSPSAMSDao.class);
     private static final String VALIDATE_METHOD = "validate";
     private static final String CITYSTATE_METHOD = "citystate";
     private static final ObjectMapper objectMapper = new ObjectMapper();

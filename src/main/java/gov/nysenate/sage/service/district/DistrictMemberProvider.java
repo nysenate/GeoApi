@@ -11,8 +11,7 @@ import gov.nysenate.sage.service.address.AddressService;
 import gov.nysenate.sage.util.AssemblyScraper;
 import gov.nysenate.sage.util.HouseScraper;
 import lombok.Getter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -28,8 +27,8 @@ import java.util.stream.Collectors;
  * functionality should be invoked through a controller as opposed to the provider implementations.
  */
 @Service
+@Slf4j
 public class DistrictMemberProvider {
-    private static final Logger logger = LoggerFactory.getLogger(DistrictMemberProvider.class);
     private static final Point pointForLOB = new Point("42.65284900371907", "-73.75931474712434");
 
     private final MemberDao memberDao;

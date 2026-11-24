@@ -1,8 +1,7 @@
 package gov.nysenate.sage.config;
 
 import com.mchange.v2.c3p0.ComboPooledDataSource;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -16,9 +15,9 @@ import java.beans.PropertyVetoException;
 
 @EnableTransactionManagement
 @Configuration
+@Slf4j
 public class DatabaseConfig {
     public static final String geoApiTxManager = "txManager";
-    private static final Logger logger = LoggerFactory.getLogger(DatabaseConfig.class);
 
     /** PostgreSQL Database Configuration */
     @Value("${db.driver:org.postgresql.Driver}") private String dbDriver;

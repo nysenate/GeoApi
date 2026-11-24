@@ -12,8 +12,7 @@ import org.apache.shiro.authc.pam.UnsupportedTokenException;
 import org.apache.shiro.authz.AuthorizationInfo;
 import org.apache.shiro.authz.SimpleAuthorizationInfo;
 import org.apache.shiro.subject.PrincipalCollection;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -21,9 +20,8 @@ import org.springframework.stereotype.Component;
 import java.util.Collection;
 
 @Component
+@Slf4j
 public class ApiUserAuthRealm extends SageAuthorizingRealm {
-    private static final Logger logger = LoggerFactory.getLogger(ApiUserAuthRealm.class);
-
     /** The IP whitelist is used here to restrict access to Api User login to internal IPs only. */
     @Value("${user.ip.filter}") private String ipWhitelist;
 

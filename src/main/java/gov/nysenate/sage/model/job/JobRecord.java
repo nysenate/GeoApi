@@ -8,14 +8,12 @@ import gov.nysenate.sage.model.geo.Geocode;
 import gov.nysenate.sage.model.result.AddressResult;
 import gov.nysenate.sage.model.result.GeocodeResult;
 import lombok.Getter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.util.*;
 
+@Slf4j
 public class JobRecord {
-    private static final Logger logger = LoggerFactory.getLogger(JobRecord.class);
-
     private final List<Object> row;
     private final Map<Column, Integer> indexMap;
     private final Map<Column, Object> dataMap = new HashMap<>();

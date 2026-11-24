@@ -9,8 +9,7 @@ import gov.nysenate.sage.model.api.ApiRequest;
 import gov.nysenate.sage.model.api.ApiUser;
 import gov.nysenate.sage.model.result.ResultStatus;
 import gov.nysenate.sage.util.FormatUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -34,9 +33,8 @@ import static gov.nysenate.sage.model.result.ResultStatus.*;
  * @author Ash Islam
  */
 @Component
+@Slf4j
 public class ApiFilter implements Filter {
-    private static final Logger logger = LoggerFactory.getLogger(ApiFilter.class);
-
     private final SqlApiRequestLogger sqlApiRequestLogger;
     private final ApiUserDao apiUserDao;
     private final String ipFilter;

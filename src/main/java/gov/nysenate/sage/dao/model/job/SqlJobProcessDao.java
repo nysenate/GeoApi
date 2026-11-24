@@ -6,8 +6,7 @@ import gov.nysenate.sage.model.job.JobProcess;
 import gov.nysenate.sage.model.job.JobProcessStatus;
 import gov.nysenate.sage.model.job.JobUser;
 import gov.nysenate.sage.util.FormatUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -25,8 +24,8 @@ import static gov.nysenate.sage.model.job.JobProcessStatus.Condition;
  * JobProcessDao provides persistence for submitted requests and process statuses.
  */
 @Repository
+@Slf4j
 public class SqlJobProcessDao extends BaseDao implements JobProcessDao {
-    private static final Logger logger = LoggerFactory.getLogger(SqlJobProcessDao.class);
     private final SqlJobUserDao jobUserDao;
 
     @Autowired

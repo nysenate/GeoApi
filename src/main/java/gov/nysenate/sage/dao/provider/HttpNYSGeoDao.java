@@ -11,8 +11,7 @@ import gov.nysenate.sage.model.geo.Point;
 import gov.nysenate.sage.provider.geocode.Geocoder;
 import gov.nysenate.sage.util.UrlRequest;
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -21,8 +20,8 @@ import java.io.IOException;
 import java.util.Optional;
 
 @Repository
+@Slf4j
 public class HttpNYSGeoDao implements GeocoderDao {
-    private static final Logger logger = LoggerFactory.getLogger(HttpNYSGeoDao.class);
     private static final String REV_GEOCODE_LOCATION = "{\"x\" : %s, \"y\" : %s, " +
             "\"spatialReference\" : {\"wkid\" : 4326}}";
     private static final ObjectMapper objectMapper = new ObjectMapper();

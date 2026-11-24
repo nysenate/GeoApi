@@ -2,8 +2,7 @@ package gov.nysenate.sage.config;
 
 import jakarta.servlet.ServletContextEvent;
 import jakarta.servlet.ServletContextListener;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.sql.Driver;
 import java.sql.DriverManager;
@@ -14,9 +13,8 @@ import java.util.Enumeration;
  * Used to prevent Tomcat having to forcibly unregister the JDBC driver.
  * Code modified from <a href="https://stackoverflow.com/a/23912257">here</a>
  */
+@Slf4j
 public class JdbcDriverDeregistrationListener implements ServletContextListener {
-    private static final Logger logger = LoggerFactory.getLogger(JdbcDriverDeregistrationListener.class);
-
     @Override
     public void contextDestroyed(ServletContextEvent sce) {
         ClassLoader cl = getClass().getClassLoader();

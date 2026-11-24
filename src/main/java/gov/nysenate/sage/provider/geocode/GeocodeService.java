@@ -20,8 +20,7 @@ import gov.nysenate.sage.provider.PostOfficeCacheManager;
 import gov.nysenate.sage.provider.geocache.GeoCache;
 import gov.nysenate.sage.util.ExecutorUtil;
 import jakarta.annotation.PreDestroy;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
@@ -41,8 +40,8 @@ import static gov.nysenate.sage.model.result.ResultStatus.*;
 * Provides methods for mapping Address to GeocodedAddress or vice-versa, with or without Result information.
 */
 @Service
+@Slf4j
 public class GeocodeService {
-    private static final Logger logger = LoggerFactory.getLogger(GeocodeService.class);
     private final Map<Geocoder, GeocoderDao> geocoderDaoMap;
     private final GeoCache geoCache;
     private final ImmutableList<Geocoder> defaultRanking;

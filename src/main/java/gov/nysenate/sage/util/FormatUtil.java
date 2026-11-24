@@ -4,8 +4,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.text.WordUtils;
 import org.jsoup.Jsoup;
 import org.jsoup.safety.Safelist;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import tools.jackson.databind.ObjectMapper;
 
 import java.io.BufferedWriter;
@@ -16,8 +15,8 @@ import java.util.function.Function;
 /**
  * Utility class for performing JSON object serialization/de-serialization and mapping.
 */
+@Slf4j
 public final class FormatUtil {
-    private static final Logger logger = LoggerFactory.getLogger(FormatUtil.class);
     private static final ObjectMapper mapper = new ObjectMapper();
     private static final int PRINT_BATCH_SIZE = 10000;
 

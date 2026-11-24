@@ -2,8 +2,7 @@ package gov.nysenate.sage.dao.stats.api;
 
 import gov.nysenate.sage.dao.base.BaseDao;
 import gov.nysenate.sage.model.stats.ApiUsageStats;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Repository;
@@ -16,9 +15,8 @@ import java.util.List;
 import static gov.nysenate.sage.model.stats.ApiUsageStats.ApiHourlyUsage;
 
 @Repository
+@Slf4j
 public class SqlApiUsageStatsDao extends BaseDao implements ApiUsageStatsDao {
-    private static final Logger logger = LoggerFactory.getLogger(SqlApiUsageStatsDao.class);
-
     /** {@inheritDoc} */
     public ApiUsageStats getApiUsageStats(Timestamp from, Timestamp to) {
         try {

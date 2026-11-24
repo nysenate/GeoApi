@@ -4,8 +4,7 @@ import gov.nysenate.sage.dao.base.BaseDao;
 import gov.nysenate.sage.model.district.*;
 import gov.nysenate.sage.model.geo.*;
 import gov.nysenate.sage.util.Tuple;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.jdbc.core.RowCallbackHandler;
 import org.springframework.jdbc.core.RowMapper;
@@ -20,8 +19,8 @@ import java.util.*;
 import static gov.nysenate.sage.dao.provider.shapefile.ShapefileQuery.*;
 
 @Repository
+@Slf4j
 public class ShapefileDao extends BaseDao {
-    private static final Logger logger = LoggerFactory.getLogger(ShapefileDao.class);
     private static final String geometrySchema = "districts";
 
     /**

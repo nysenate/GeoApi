@@ -8,8 +8,7 @@ import gov.nysenate.sage.model.district.OfficeInfo;
 import org.jsoup.Jsoup;
 import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 import java.util.Arrays;
@@ -27,8 +26,8 @@ import java.util.regex.Pattern;
  * {@code id} is the (zero-padded) district number and which carries the member's name, headshot,
  * e-mail, and one or more office addresses.
  */
+@Slf4j
 public class AssemblyScraper {
-    private static final Logger logger = LoggerFactory.getLogger(AssemblyScraper.class);
     private static final String ASSEMBLY_URL = "https://www.nyassembly.gov";
 
     /** Matches a "City, ST 12345" or "City, ST 12345-6789" line within an office address block. */

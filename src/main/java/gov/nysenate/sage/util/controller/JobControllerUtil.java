@@ -2,14 +2,13 @@ package gov.nysenate.sage.util.controller;
 
 import gov.nysenate.sage.model.job.JobRequest;
 import gov.nysenate.sage.model.job.JobUser;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 
+@Slf4j
 public final class JobControllerUtil {
-    private static final Logger logger = LoggerFactory.getLogger(JobControllerUtil.class);
     private static final String JOB_REQUEST_ATTR = "jobrequest", JOB_USER_ATTR = "jobuser";
 
     private JobControllerUtil() {}

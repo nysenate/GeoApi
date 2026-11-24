@@ -17,8 +17,7 @@ import gov.nysenate.sage.model.result.ResultStatus;
 import gov.nysenate.sage.provider.PostOfficeCacheManager;
 import gov.nysenate.sage.util.ExecutorUtil;
 import jakarta.annotation.PreDestroy;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.concurrent.ThreadPoolTaskExecutor;
 import org.springframework.stereotype.Service;
@@ -34,8 +33,8 @@ import static gov.nysenate.sage.model.result.ResultStatus.*;
  * Provides methods for mapping GeocodedAddress to DistrictResult.
  */
 @Service
+@Slf4j
 public class DistrictService {
-    private static final Logger logger = LoggerFactory.getLogger(DistrictService.class);
     private final StreetfileDao streetfileDao;
     private final ShapefileService shapefileService;
     private final ImmutableList<LocalSource> defaultRanking;

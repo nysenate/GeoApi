@@ -2,8 +2,7 @@ package gov.nysenate.sage.dao.model.api;
 
 import gov.nysenate.sage.dao.base.BaseDao;
 import gov.nysenate.sage.model.api.ApiUser;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Repository;
@@ -18,9 +17,8 @@ import static gov.nysenate.sage.dao.model.api.ApiUserQuery.*;
  * ApiUserDao provides database persistence for the ApiUser model.
  */
 @Repository
+@Slf4j
 public class ApiUserDao extends BaseDao {
-    private static final Logger logger = LoggerFactory.getLogger(ApiUserDao.class);
-
     /**
      * Retrieves an ApiUser from the database by key.
      * @param id         The api user id.

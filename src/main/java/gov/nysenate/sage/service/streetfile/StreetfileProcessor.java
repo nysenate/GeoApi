@@ -18,8 +18,7 @@ import gov.nysenate.sage.scripts.streetfinder.scripts.utils.StreetfileLineType;
 import gov.nysenate.sage.service.district.DistrictInfoCache;
 import gov.nysenate.sage.util.FormatUtil;
 import org.apache.commons.io.FileUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -37,8 +36,8 @@ import java.util.Map;
 import java.util.Set;
 
 @Service
+@Slf4j
 public class StreetfileProcessor {
-    private static final Logger logger = LoggerFactory.getLogger(StreetfileProcessor.class);
     private final File sourceDir, resultsDir;
     private final Path streetfilePath, conflictPath, improperPath, invalidPath;
     private final StreetfileDao streetfileDao;

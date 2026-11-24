@@ -15,8 +15,7 @@ import gov.nysenate.sage.provider.district.ShapefileService;
 import gov.nysenate.sage.service.district.DistrictMemberProvider;
 import gov.nysenate.sage.service.district.DistrictInfoCache;
 import gov.nysenate.sage.util.controller.ConstantUtil;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,8 +25,8 @@ import static gov.nysenate.sage.model.result.ResultStatus.BAD_OVERLAY;
 
 @RestController
 @RequestMapping(value = ConstantUtil.REST_PATH + "map")
+@Slf4j
 public class DistrictMapController extends BaseDistrictController<DistrictType> {
-    private static final Logger logger = LoggerFactory.getLogger(DistrictMapController.class);
     private final ShapefileService shapefileService;
 
     @Autowired

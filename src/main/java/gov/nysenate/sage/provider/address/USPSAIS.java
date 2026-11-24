@@ -7,8 +7,7 @@ import gov.nysenate.sage.model.result.CityStateResult;
 import gov.nysenate.sage.util.AddressUtil;
 import gov.nysenate.sage.util.UrlRequest;
 import org.apache.commons.text.WordUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.w3c.dom.Document;
@@ -68,9 +67,9 @@ import static gov.nysenate.sage.model.result.ResultStatus.SUCCESS;
  * <a href="https://www.usps.com/webtools/_pdf/Address-Information-v3-1b.pdf">...</a>
  */
 @Service
+@Slf4j
 public class USPSAIS implements AddressDao {
     private static final int BATCH_SIZE = 5;
-    private static final Logger logger = LoggerFactory.getLogger(USPSAIS.class);
     private static final XPath xpath = XPathFactory.newInstance().newXPath();
 
     private final DocumentBuilder xmlBuilder = DocumentBuilderFactory.newInstance().newDocumentBuilder();

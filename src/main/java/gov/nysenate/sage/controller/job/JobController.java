@@ -21,8 +21,7 @@ import org.apache.commons.io.IOUtils;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.UsernamePasswordToken;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 import org.supercsv.io.CsvListReader;
@@ -40,8 +39,8 @@ import static gov.nysenate.sage.util.controller.JobControllerUtil.*;
 
 @RestController
 @RequestMapping(value = "/job")
+@Slf4j
 public class JobController {
-    private static final Logger logger = LoggerFactory.getLogger(JobController.class);
     private final Environment env;
     private final JobUserAuth jobUserAuth;
     private final SqlJobProcessDao sqlJobProcessDao;

@@ -1,16 +1,15 @@
 package gov.nysenate.sage.util;
 
 import org.apache.commons.io.IOUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
 
+@Slf4j
 public abstract class UrlRequest {
-    private static final Logger logger = LoggerFactory.getLogger(UrlRequest.class);
     private static final int CONNECTION_TIMEOUT = 10000;
     private static final int DEFAULT_RESPONSE_TIMEOUT = 5000;
 

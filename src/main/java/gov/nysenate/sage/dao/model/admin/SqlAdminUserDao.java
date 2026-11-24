@@ -3,8 +3,7 @@ package gov.nysenate.sage.dao.model.admin;
 import gov.nysenate.sage.dao.base.BaseDao;
 import gov.nysenate.sage.model.admin.AdminUser;
 import org.mindrot.jbcrypt.BCrypt;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.stereotype.Repository;
@@ -17,9 +16,8 @@ import java.util.List;
  * AdminUserDao provides database persistence for the AdminUser model.
  */
 @Repository
+@Slf4j
 public class SqlAdminUserDao extends BaseDao implements AdminUserDao {
-    private static final Logger logger = LoggerFactory.getLogger(SqlAdminUserDao.class);
-
     /** {@inheritDoc} */
     public boolean checkAdminUser(String username, String password) {
         try {

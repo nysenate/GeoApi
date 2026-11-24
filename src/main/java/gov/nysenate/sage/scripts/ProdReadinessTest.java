@@ -6,8 +6,7 @@ import tools.jackson.databind.node.ArrayNode;
 import gov.nysenate.sage.model.address.Address;
 import gov.nysenate.sage.model.geo.Point;
 import lombok.Getter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -22,8 +21,8 @@ import java.util.Properties;
 
 import static org.junit.Assert.assertEquals;
 
+@Slf4j
 public class ProdReadinessTest {
-    private static final Logger logger = LoggerFactory.getLogger(ProdReadinessTest.class);
     private static final HttpClient httpClient = HttpClient.newBuilder()
             .followRedirects(HttpClient.Redirect.NORMAL)
             .build();

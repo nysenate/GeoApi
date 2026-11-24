@@ -3,14 +3,13 @@ package gov.nysenate.sage.util.auth;
 import gov.nysenate.sage.dao.model.job.SqlJobUserDao;
 import gov.nysenate.sage.model.job.JobUser;
 import org.mindrot.jbcrypt.BCrypt;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
 @Component
+@Slf4j
 public class JobUserAuth {
-    private static final Logger logger = LoggerFactory.getLogger(JobUserAuth.class);
     private final SqlJobUserDao sqlJobUserDao;
 
     @Autowired

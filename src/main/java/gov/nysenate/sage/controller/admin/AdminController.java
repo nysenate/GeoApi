@@ -7,8 +7,7 @@ import gov.nysenate.sage.util.controller.ApiControllerUtil;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.authc.AuthenticationException;
 import org.apache.shiro.authc.UsernamePasswordToken;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -23,8 +22,8 @@ import static gov.nysenate.sage.util.controller.ConstantUtil.ADMIN_USERNAME_ATTR
 
 @RestController
 @RequestMapping(value = ADMIN_REST_PATH)
+@Slf4j
 public class AdminController {
-    private static final Logger logger = LoggerFactory.getLogger(AdminController.class);
     private static final String ADMIN_LOGIN_PAGE_PATH = "/admin/login";
     private final SqlAdminUserDao sqlAdminUserDao;
 

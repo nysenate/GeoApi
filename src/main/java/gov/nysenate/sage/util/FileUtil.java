@@ -1,17 +1,15 @@
 package gov.nysenate.sage.util;
 
 import org.apache.commons.lang3.StringUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.supercsv.prefs.CsvPreference;
 
 import java.io.*;
 import java.util.List;
 import java.util.TreeMap;
 
+@Slf4j
 public final class FileUtil {
-    private static final Logger logger = LoggerFactory.getLogger(FileUtil.class);
-
     private FileUtil() {}
 
     /**

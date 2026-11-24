@@ -1,7 +1,6 @@
 package gov.nysenate.sage.util;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
@@ -15,8 +14,8 @@ import java.util.Properties;
 import java.util.StringTokenizer;
 
 @Component
+@Slf4j
 public class Mailer {
-    private static final Logger logger = LoggerFactory.getLogger(Mailer.class);
     @Value("${smtp.host}")
     private String smtpHostName;
     @Value("${smtp.auth}")

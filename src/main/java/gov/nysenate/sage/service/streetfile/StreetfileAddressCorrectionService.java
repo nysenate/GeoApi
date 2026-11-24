@@ -6,8 +6,7 @@ import gov.nysenate.sage.model.address.BuildingAddress;
 import gov.nysenate.sage.model.result.AddressResult;
 import gov.nysenate.sage.scripts.streetfinder.model.AddressWithoutNum;
 import gov.nysenate.sage.scripts.streetfinder.scripts.utils.DistrictingData;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,8 +15,8 @@ import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 @Service
+@Slf4j
 public final class StreetfileAddressCorrectionService {
-    private static final Logger logger = LoggerFactory.getLogger(StreetfileAddressCorrectionService.class);
     private static final Map<String, Integer> rankMap = Map.of("Address Component Changed", 1, "Status: DEFAULT_MATCH", 2);
     private static final int VALIDATION_BATCH_SIZE = 4000;
     private final HttpUSPSAMSDao amsDao;

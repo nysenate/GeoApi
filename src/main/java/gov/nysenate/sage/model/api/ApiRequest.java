@@ -3,8 +3,7 @@ package gov.nysenate.sage.model.api;
 import gov.nysenate.sage.util.FormatUtil;
 import lombok.Getter;
 import lombok.Setter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import jakarta.servlet.http.HttpServletRequest;
 import java.net.InetAddress;
@@ -19,8 +18,8 @@ import java.util.regex.Pattern;
  * typically created by the API filter and consumed by the controller classes.
  */
 @Getter
+@Slf4j
 public class ApiRequest {
-    private static final Logger logger = LoggerFactory.getLogger(ApiRequest.class);
     private static final Pattern validFormat = Pattern.compile("/api/v\\d+/(?<service>\\w+)/(?<request>\\w+(/\\w+)?)");
 
     private final boolean isValid;

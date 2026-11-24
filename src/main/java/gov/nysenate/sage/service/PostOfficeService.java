@@ -9,8 +9,7 @@ import gov.nysenate.sage.model.address.Zip5;
 import gov.nysenate.sage.provider.PostOfficeCacheManager;
 import gov.nysenate.sage.service.address.AddressService;
 import org.apache.commons.io.FilenameUtils;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
@@ -20,8 +19,8 @@ import java.io.IOException;
 import java.util.Scanner;
 
 @Service
+@Slf4j
 public class PostOfficeService {
-    private static final Logger logger = LoggerFactory.getLogger(PostOfficeService.class);
     private final File dataDir;
     private final AddressService addressService;
     private final PostOfficeDao dao;

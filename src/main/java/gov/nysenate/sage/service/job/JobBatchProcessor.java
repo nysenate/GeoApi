@@ -19,8 +19,7 @@ import gov.nysenate.sage.service.address.AddressService;
 import gov.nysenate.sage.service.district.DistrictInfoCache;
 import gov.nysenate.sage.util.*;
 import jakarta.annotation.PreDestroy;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Marker;
 import org.slf4j.MarkerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,8 +48,8 @@ import static gov.nysenate.sage.model.job.JobProcessStatus.Condition.*;
 import static gov.nysenate.sage.util.controller.ConstantUtil.DOWNLOAD_BASE_URL;
 
 @Service
+@Slf4j
 public class JobBatchProcessor {
-    private static final Logger logger = LoggerFactory.getLogger(JobBatchProcessor.class);
     private static final Marker fatal = MarkerFactory.getMarker("FATAL");
 
     private final String uploadDir;

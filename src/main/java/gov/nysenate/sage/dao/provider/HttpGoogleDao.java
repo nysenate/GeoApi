@@ -10,8 +10,7 @@ import gov.nysenate.sage.model.geo.Geocode;
 import gov.nysenate.sage.model.geo.Point;
 import gov.nysenate.sage.provider.geocode.Geocoder;
 import gov.nysenate.sage.util.UrlRequest;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
@@ -21,8 +20,8 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 
 @Repository
+@Slf4j
 public class HttpGoogleDao implements GeocoderDao {
-    private static final Logger logger = LoggerFactory.getLogger(HttpGoogleDao.class);
     private static final String GEOCODE_QUERY = "?address=%s&key=%s";
     private static final String REV_GEOCODE_QUERY = "?latlng=%s&key=%s";
     private static final ObjectMapper objectMapper = new ObjectMapper();

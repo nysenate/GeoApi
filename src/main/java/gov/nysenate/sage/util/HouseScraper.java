@@ -16,8 +16,7 @@ import org.jsoup.nodes.Document;
 import org.jsoup.nodes.Element;
 import org.jsoup.parser.Parser;
 import org.jsoup.select.Elements;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -29,8 +28,8 @@ import java.util.stream.Stream;
 /**
  * Scrapes congressional member data from the House.
  */
+@Slf4j
 public class HouseScraper {
-    private static final Logger logger = LoggerFactory.getLogger(HouseScraper.class);
     private static final String HOUSE_MEM_URL = "https://www.house.gov/representatives";
     private static final String HOUSE_XML_URL = "https://clerk.house.gov/xml/lists/MemberData.xml";
     // Headshots are keyed by Bioguide ID.

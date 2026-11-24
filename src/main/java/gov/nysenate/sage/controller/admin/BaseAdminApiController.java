@@ -7,16 +7,15 @@ import gov.nysenate.sage.util.controller.ApiControllerUtil;
 import jakarta.servlet.http.HttpServletRequest;
 import org.apache.shiro.SecurityUtils;
 import org.apache.shiro.subject.Subject;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
 
 import static gov.nysenate.sage.model.result.ResultStatus.INTERNAL_ERROR;
 
+@Slf4j
 public abstract class BaseAdminApiController {
-    private static final Logger logger = LoggerFactory.getLogger(BaseAdminApiController.class);
     private final AdminUserAuth adminUserAuth;
     private final ApiUserAuth apiUserAuth;
 
